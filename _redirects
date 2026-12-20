@@ -19,6 +19,9 @@
 /partials/*                          /404.html  404!
 /site-check/*                        /404.html  404!
 /reivision%20de%20sitio/*            /404.html  404!
+# 20-dic-2026: fichas internas de página (config.json) — estaban visibles en producción.
+/servicios/:slug/config.json                  /404.html  404!
+/servicios/:hub/:slug/config.json             /404.html  404!
 /CLAUDE.md                           /404.html  404!
 /AGENTS.md                           /404.html  404!
 /package.json                        /404.html  404!
