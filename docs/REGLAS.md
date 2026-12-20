@@ -66,5 +66,5 @@ Reglas duras extraídas del historial de commits. Cada línea documenta un error
 
 ## archivos-internos-visibles-20261220
 - Netlify publica la raíz (publish = "."): todo archivo versionado se ve en internet salvo regla «404!» en `_redirects`. Se escaparon 4 `servicios/*/config.json`; arreglado con comodines `/servicios/:slug/config.json` y `/servicios/:hub/:slug/config.json`.
-- CANDADO NUEVO: `.pipeline/check-archivos-internos.py` (en `ci-gate.py`, bloquea el push), mismo que el electricista. Excepciones: robots.txt, manifest.json, netlify.toml, llaves IndexNow (32 hex .txt) y `estudio/`.
-- PENDIENTE DECISIÓN HÉCTOR: `estudio/curso-archivos/` (guiones, temario, textos de venta Hotmart del curso Tu Primer Flip) es visible en internet; `estudio/tu-primer-flip.html` lo enlaza, así que esconderlo rompe esa página.
+- CANDADO NUEVO: `.pipeline/check-archivos-internos.py` (en `ci-gate.py`, bloquea el push), mismo que el electricista. Excepciones: robots.txt, manifest.json, netlify.toml, llaves IndexNow (32 hex .txt).
+- RESUELTO 20-dic (Héctor dijo «sí»): `estudio/` era una COPIA VIEJA (21-sep) del teleprompter y guiones del curso Tu Primer Flip; el bueno vive desde el 26-sep en tuprimerflip.com/mi-primer-flip-capitulos. Se borró del plomero. Si `curso-flipping/edicion/publicar_sitio.py` (viejo) intenta volver a publicarlo aquí, el candado lo bloquea.

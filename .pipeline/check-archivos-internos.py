@@ -57,9 +57,6 @@ def main():
             continue  # Netlify no sirve rutas con carpetas/archivos ocultos
         if os.path.splitext(f)[1].lower() not in INTERNAS or f in PUBLICOS:
             continue
-        if f.startswith("estudio/"):
-            continue  # PENDIENTE decisión Héctor (20-dic-2026): estudio/ es su teleprompter y guiones del
-            # curso Tu Primer Flip; tu-primer-flip.html enlaza a curso-archivos/*.txt → esconderlos la rompe.
         if re.fullmatch(r"[0-9a-f]{32}\.txt", f):
             continue  # llave IndexNow: Bing/IndexNow la lee en la raíz, debe ser pública
         url = "/" + f
