@@ -58,6 +58,7 @@ EJEMPLO = {
   "hsub": "Subtítulo del hero: el dolor del cliente + qué resolvemos + 24/7.",
   "halt": "Alt del hero: describe la foto + ' — Plomero Culiacán Pro'.",
   "bc": "Nombre Corto (breadcrumb activo)",
+  "img": "instalacion-calentador-paso",
   "wa": "Hola,%20necesito%20cotizar%20la%20instalación%20de%20un%20calentador%20solar",
   "svct": "Tipo de servicio (schema serviceType)",
   "svcn": "Nombre completo del servicio en Culiacán",
@@ -102,20 +103,20 @@ def build_jsonld(z):
         '"address":{"@type":"PostalAddress","streetAddress":"Culiacán","addressLocality":"Culiacán","addressRegion":"Sinaloa","postalCode":"80000","addressCountry":"MX"},'
         '"geo":{"@type":"GeoCoordinates","latitude":24.8090556,"longitude":-107.3940556},'
         '"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},'
-        '"sameAs":["https://www.facebook.com/plomeroculiacanpro","https://www.instagram.com/plomeroculiacanpro"],'
-        '"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"150","bestRating":"5","worstRating":"1"}},'
+        '"sameAs":["https://www.facebook.com/plomeroculiacanpro","https://www.instagram.com/plomeroculiacanpro"]},'
         '{"@type":"Service","@id":"%(url)s#service","name":%(svcn)s,"serviceType":%(svct)s,'
-        '"provider":{"@id":"%(site)s/#organization"},"areaServed":[%(area)s],"description":%(svcd)s,'
-        '"offers":{"@type":"AggregateOffer","lowPrice":"%(low)s","highPrice":"%(high)s","priceCurrency":"MXN","offerCount":"%(oc)s"}},'
+        '"provider":{"@id":"%(site)s/#organization"},"areaServed":[%(area)s],"description":%(svcd)s%(offers)s},'
         '{"@type":"FAQPage","mainEntity":[%(faqs)s]},'
         '{"@type":"BreadcrumbList","itemListElement":['
         '{"@type":"ListItem","position":1,"name":"Inicio","item":"%(site)s/"},'
-        '{"@type":"ListItem","position":2,"name":"Servicios","item":"%(site)s/#servicios"},'
+        '{"@type":"ListItem","position":2,"name":"Servicios","item":"%(site)s/servicios/"},'
         '{"@type":"ListItem","position":3,"name":%(bc)s,"item":"%(url)s"}]}]}</script>'
         % {"site": SITE, "url": url, "svcn": _js(z["svcn"]), "svct": _js(z["svct"]),
            "svcd": _js(z["svcd"]), "area": area, "faqs": faqs,
-           "low": z.get("lowprice", "500"), "high": z.get("highprice", "8000"),
-           "oc": z.get("offercount", str(len(z["faqs"]))), "bc": _js(z["bc"])}
+           # Sin precios reales en el spec NO se inventan: se omite "offers".
+           "offers": (',"offers":{"@type":"AggregateOffer","lowPrice":"%s","highPrice":"%s","priceCurrency":"MXN","offerCount":"%s"}'
+                      % (z["lowprice"], z["highprice"], z.get("offercount", "1"))) if z.get("lowprice") and z.get("highprice") else "",
+           "bc": _js(z["bc"])}
     )
     return g
 
@@ -154,6 +155,15 @@ def build_spec(z, skel):
         {"old": SK_TWD, "new": z["twd"], "n": 1},
         {"old": ">" + SK_BCNAME + "</li>", "new": ">" + z["bc"] + "</li>", "n": 1},  # breadcrumb activo
     ]
+    # 4) mensaje de WhatsApp y foto propios (22-dic-2026: antes se quedaban los de la zona oriente)
+    resto = skel.replace(ld_old, "").replace(body_old, "")
+    for old in sorted(set(re.findall(r'wa\.me/526674787021\?text=([^"]*oriente[^"]*)', resto))):
+        reps.append({"old": "?text=" + old + '"', "new": "?text=" + z["wa"] + '"', "n": resto.count("?text=" + old + '"')})
+    if z.get("img"):   # nombre base; deben existir <img>-800w.webp y <img>-1200w.webp (1200x800)
+        for w in ("800w", "1200w"):
+            if not os.path.isfile(os.path.join(ROOT, "assets/images/%s-%s.webp" % (z["img"], w))):
+                sys.exit("❌ falta la foto assets/images/%s-%s.webp" % (z["img"], w))
+        reps.append({"old": "instalacion-tinaco-hero", "new": z["img"], "n": resto.count("instalacion-tinaco-hero") + 1})  # +1: la del JSON-LD nuevo
     return {"skeleton": SK, "output": "servicios/%s/index.html" % z["slug"], "replacements": reps}
 
 
