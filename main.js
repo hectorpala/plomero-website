@@ -87,7 +87,7 @@ const submitBtn = form.querySelector('button[type="submit"]');
 const validators = {
 nombre: (value) => value.trim().length >= 2,
 telefono: (value) => /^[0-9]{10}$/.test(value.replace(/\s/g, '')),
-email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+email: (value) => value.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
 mensaje: (value) => value.trim().length >= 10
 };
 function validateField(field, validatorKey) {
@@ -149,7 +149,7 @@ try { waTab = window.open('', '_blank'); } catch (err) { waTab = null; }
 const formData = new FormData(this);
 const nombre = formData.get('nombre');
 const telefono = formData.get('telefono');
-const email = formData.get('email');
+const email = formData.get('email') || 'no lo dejó';
 const mensaje = formData.get('mensaje');
 const leadData = {
 timestamp: new Date().toISOString(),

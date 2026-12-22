@@ -68,3 +68,11 @@ Reglas duras extraídas del historial de commits. Cada línea documenta un error
 - Netlify publica la raíz (publish = "."): todo archivo versionado se ve en internet salvo regla «404!» en `_redirects`. Se escaparon 4 `servicios/*/config.json`; arreglado con comodines `/servicios/:slug/config.json` y `/servicios/:hub/:slug/config.json`.
 - CANDADO NUEVO: `.pipeline/check-archivos-internos.py` (en `ci-gate.py`, bloquea el push), mismo que el electricista. Excepciones: robots.txt, manifest.json, netlify.toml, llaves IndexNow (32 hex .txt).
 - RESUELTO 20-dic (Héctor dijo «sí»): `estudio/` era una COPIA VIEJA (21-sep) del teleprompter y guiones del curso Tu Primer Flip; el bueno vive desde el 26-sep en tuprimerflip.com/mi-primer-flip-capitulos. Se borró del plomero. Si `curso-flipping/edicion/publicar_sitio.py` (viejo) intenta volver a publicarlo aquí, el candado lo bloquea.
+
+## recorrido-clientes-20261222
+- BOTÓN PRINCIPAL: en `servicios/` abre WhatsApp o llamada, nunca `#contacto` (57 páginas lo tenían mal, incluida urgencias). AUTO `check-conversion.py` regla 5, ahora dentro de `ci-gate.py`. En blogs se queda como estaba: casi nadie es de Culiacán (25 de 2,029 visitas).
+- UBICACIÓN: que la coordenada exista no basta; se compara con OpenStreetMap y el C.P. (6 colonias estaban de 1.8 a 4.6 km mal: Las Quintas, Guadalupe, Chapultepec, Montebello, Nuevo Culiacán, Country Tres Ríos).
+- ENLACES: tarjeta que habla de falla de boiler → `/reparacion-de-boiler/`; de bombas o hidroneumático → `/reparacion-de-bombas-de-agua/`. Cada colonia enlaza a sus vecinas (≤2.5 km) y a `/plomero-a-domicilio/`.
+- MAPA DEL SITIO: `lastmod` = fecha real del último cambio de contenido, también en `sitemap.xml`. No poner «hoy» a páginas sin cambios.
+- LOGO del menú: `/logo-plomero-culiacan-pro.webp` (280×107). `logo-256.webp` y `logo-128.webp` son cuadrados y salen aplastados.
+- MEDIR ~19-ene-2027: base en `reportes-privados/2026-12-22-base.md`. No retocar estas páginas antes.

@@ -18,7 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # check-rutas-pipeline: caza la clase infra-006/007 (ruta rota tras mover archivos)
 # ANTES del push; antes solo la detectaba el pipeline nocturno, un día después.
 CHECKERS = ["check-plantilla.py", "check-indexabilidad.py", "check-estructura-sitio.py",
-            "check-rutas-pipeline.py", "check-archivos-internos.py"]  # 20-dic-2026
+            "check-rutas-pipeline.py", "check-archivos-internos.py",
+            "check-conversion.py"]  # 20-dic-2026
 
 def _parse_json_lenient(s):
     """Tolera texto extra antes/después del JSON (p.ej. un warning a stdout) extrayendo
