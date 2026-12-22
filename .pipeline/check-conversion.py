@@ -138,6 +138,11 @@ def main():
         if not canonical or not title or has_noindex(t):
             continue  # no es una página indexable formal
         analizadas += 1
+        # 5. en SERVICIOS el botón principal de la portada abre WhatsApp o llamada, nunca baja al formulario (22-dic-2026: 57 páginas)
+        if rel(fpath).startswith("servicios" + os.sep):
+            mb = re.search(r'<a\b[^>]*class="[^"]*btn-primary[^"]*"[^>]*>', above_fold_region(t))
+            if mb and not re.search(r'href="(?:https://wa\.me/|tel:)', mb.group(0)):
+                add("alta", rel(fpath), "El botón principal de la portada no abre WhatsApp ni llamada: " + mb.group(0)[:90], "href=https://wa.me/526674787021?text=<mensaje de la página>")
         r = rel(fpath)
         upath = url_path_of(canonical)
 

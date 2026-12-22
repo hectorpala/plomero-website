@@ -2746,3 +2746,6 @@ section[aria-label="Servicios de Plomería en Culiacán"] a{display:inline-block
    de la etiqueta, y tener los dos hace que algunos lectores anuncien uno y muestren otro. */
 .form-field label{display:block;margin-bottom:.35rem;font-size:.9rem;font-weight:600;color:var(--text)}
 .form-field label .opcional{font-weight:400;color:var(--text-light)}
+
+.hero-phone-link{display:none}@media(max-width:768px){.hero-phone-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin:.25rem 0 0;color:#C2410C;font-size:1rem;font-weight:600;text-decoration:none}}
+.floating-call{border:2px solid #fff}
